@@ -1,0 +1,168 @@
+/* Lavinia Dennis */
+/* please make sure you change the name of this file to styles.css */
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #5a4a52;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+}
+
+/* Background Image with Transparency */
+/* need position: fixed; and top: 0; left: 0; */
+body:before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    z-index: -1;
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    background: linear-gradient(135deg, #f9c6d6, #fff1a8);
+    padding: 35px 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(178, 76, 116, 0.15);
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #ffffff;
+    box-shadow: 0 0 0 4px #f9c6d6;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    color: #b24c74;
+    font-size: 2.6rem;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    font-style: italic;
+    color: #8a5a6e;
+}
+
+header hr {
+    width: 50%;
+    margin: 15px auto;
+    border: none;
+    border-top: 2px dotted #ffffff;
+}
+
+.contact-list {
+    list-style: none;
+}
+
+.contact-list li {
+    display: inline-block;
+    margin: 5px 6px;
+}
+
+.contact-list a {
+    display: inline-block;
+    padding: 4px 14px;
+    background-color: rgba(255, 255, 255, 0.7);
+    color: #b24c74;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.contact-list a:hover {
+    background-color: #b24c74;
+    color: #ffffff;
+}
+
+/* ===== Sections ===== */
+section {
+    background-color: rgba(253, 238, 243, 0.92);
+    padding: 22px 28px;
+    margin-bottom: 20px;
+    border: 2px solid #f9c6d6;
+    border-radius: 16px;
+    box-shadow: 0 3px 8px rgba(178, 76, 116, 0.1);
+}
+
+/* ===== Headings ===== */
+h2 {
+    display: inline-block;
+    color: #b24c74;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    padding: 0 6px;
+    background: linear-gradient(transparent 60%, #fff1a8 60%);
+}
+
+h3 {
+    color: #c96b8f;
+    font-size: 1.15rem;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+/* ===== Paragraphs ===== */
+p {
+    margin-bottom: 10px;
+}
+
+.detail {
+    font-size: 0.9rem;
+    color: #9a8590;
+}
+
+/* ===== Lists ===== */
+section ul,
+section ol {
+    margin-left: 25px;
+    margin-bottom: 10px;
+}
+
+section li {
+    margin-bottom: 6px;
+}
+
+section ul li::marker {
+    color: #f4a3be;
+}
+
+section ol li::marker {
+    color: #b24c74;
+    font-weight: bold;
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    background: linear-gradient(135deg, #fff1a8, #f9c6d6);
+    color: #8a5a6e;
+    padding: 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin-bottom: 0;
+}

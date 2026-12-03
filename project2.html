@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Skyline at Night | Lavinia Dennis</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #5a4a52;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #fdeef3, #fffbe6);
+        }
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #f9c6d6, #fff1a8);
+            padding: 25px 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+        h1 { color: #b24c74; font-size: 2rem; }
+        .subtitle { font-style: italic; color: #8a5a6e; }
+        section {
+            background-color: #fdeef3;
+            padding: 22px 28px;
+            margin-bottom: 20px;
+            border: 2px solid #f9c6d6;
+            border-radius: 16px;
+        }
+        h2 { color: #b24c74; margin-bottom: 12px; }
+        p { margin-bottom: 10px; }
+        .scene {
+            display: block;
+            max-width: 100%;
+            margin: 0 auto;
+            border-radius: 10px;
+            border: 3px solid #f9c6d6;
+        }
+        pre {
+            background-color: #2d2a2e;
+            color: #fdeef3;
+            padding: 18px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+        a { color: #b24c74; font-weight: bold; }
+        footer { text-align: center; font-size: 0.9rem; color: #8a5a6e; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>City Skyline at Night</h1>
+        <p class="subtitle">CS 110 Projects 2 &amp; 3 &middot; Python Turtle Graphics with Functions</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>About This Project</h2>
+            <p>A city skyline drawn with Python's Turtle module, featuring buildings with lit windows, a full moon, stars, a cloud, trees, street lamps, and cars on the road. I refactored the original scene into small reusable functions such as <code>draw_car</code>, <code>draw_windows</code>, and <code>draw_tree</code>, and replaced repeated numbers with named constants.</p>
+        </section>
+
+        <section>
+            <h2>Output</h2>
+            <img src="data:image/png;base64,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A73OIb0Wc9BBB70R9PKJH+sxBx100NtAL5ZekznooIPe4jx6+Yf3us5f3KbqNlXQ20CPnbU9tGe+Ad3EEyaeAL0Mer706s5BBx30EuhNpNd3DjrooBdA3zukZ0mvzxx00I/cIEc0FPSsr95bOAcd9AM3yF/tGwx6+lfvoYlz0EEHvQR6bemNnIMOOuhNoaf9nt6IOeigg14G/al4zua7pZo5Bx100AuhV3veSmjnHHTQQS+D/lTrUYktnYMOOuiF0J/Ccw3qTZ2DDjropdCfCi5qP4Y56KCDXg79KXo+mbD66JUX0EEHvRz64xV0S5Q3F9mEHv/Q0/eHIN7/x+s/ADrooNeA/jC5wBL0zUU2N3UC9PefDA/X676ADjrow0OPlr5yIe0L6KCDPgH0uE/voZdz0EEHvQr0qEvk1n5GgA466LNA352FYvXauhfQQQd9Gug7c0U+dXQOOuig14O+flAPfZ2DDjroFaG/njhbOnf+1Nc56KCDXhX6x0nyr1fErC8LOugXgB7x/IC05QaAfsd9f6kX0EG/AvT9JwKlLTcM9Li35AV00EE/O/TDnIMOOujdoAfQQQf9AtBfQAcd9LrQW96mOrxz0EG/CPSmE0+ADjrooPd3DjrooIMOOuigN4J+qHPQQQcd9DrQw7GBDvoE0MMJof95ZKCDPgX0F9BBBx100EEHfXroBzsHHfTO0I+6TRX07Dd2exHQQY+APs/xpeqmPtr5S8lHpe1FQAcddNBBB/260APooIN+AegvoIMOOuigF0J//AJxW/H+wqCDPoPz60F/GPM29P2FQQcddNBBB30I56CDDjrooIMOOuiggw466KCDDvoYzkEHHXTQQQcddNBBBx302aG3vU1156EYJX8LOuigR0Nv/I7vPOaq5G9BB31k6F2cgw466KCDDjrooIMOOuigDwndbaqgg35+6CaeAB100EEHvTH0Ps5BBx100EEHHfTvO1avQAcd9AOh/+wT6KCDDjrooIMOOuiggw466KCDDno29E63qYIOOuiTvOMjbQ/QQQcddNBBBx100EEHHXTQK+5229/sDPflD+igg54FffNcTcQioIMOOuiggw466KCDDjrooIN+bugRzw9IWw500EEfEPr+E4HSlgMddNBBBx100EEHHXTQQQcddNAvDT3mGQCli4AOOui9oUc81ad0EdBBBx100EEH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" alt="Turtle drawing of a city skyline at night with lit buildings, a yellow moon, trees, street lamps, and three cars" class="scene">
+        </section>
+
+        <section>
+            <h2>Python Code</h2>
+<pre><code>&#x27;&#x27;&#x27;
+Lavinia Dennis
+Project 3: city skyline at night with a full moon, buildings with lit
+windows, and a road with cars.
+Changes: I split draw_scene into smaller functions, replaced the
+repeated car and window code with reusable draw_car and draw_windows
+functions, and turned repeated numbers into constants. main() draws the
+enhanced scene; draw_scene(t) still draws the original Project 2 scene.
+&#x27;&#x27;&#x27;
+
+# loads the Turtle graphics module, which is a built-in library in Python
+import turtle
+import math
+
+# Constants
+GROUND_Y = -150  # where buildings sit and the road starts
+SKY_COLOR = &quot;midnightblue&quot;
+WINDOW_SIZE = 15
+WINDOW_COLOR = &quot;yellow&quot;
+WHEEL_RADIUS = 20
+HUB_RADIUS = 13
+WHEEL_COLOR = &quot;darkslategray&quot;
+HUB_COLOR = &quot;white&quot;
+CAR_WIDTH = 200
+CAR_HEIGHT = 45
+CAR_TOP_WIDTH = 100
+CAR_TOP_HEIGHT = 30
+
+
+# Starter code functions (unchanged)
+def setup_turtle():
+    &quot;&quot;&quot;Initialize turtle with standard settings&quot;&quot;&quot;
+    t = turtle.Turtle()
+    t.speed(0)  # Fastest speed
+    screen = turtle.Screen()
+    screen.title(&quot;Turtle Graphics Assignment&quot;)
+    return t, screen
+
+
+def draw_rectangle(t, width, height, fill_color=None):
+    &quot;&quot;&quot;Draw a rectangle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(2):
+        t.forward(width)
+        t.right(90)
+        t.forward(height)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+def draw_square(t, size, fill_color=None):
+    &quot;&quot;&quot;Draw a square with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(4):
+        t.forward(size)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_triangle(t, size, fill_color=None):
+    &quot;&quot;&quot;Draw an equilateral triangle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(3):
+        t.forward(size)
+        t.left(120)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_circle(t, radius, fill_color=None):
+    &quot;&quot;&quot;Draw a circle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    t.circle(radius)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_polygon(t, sides, size, fill_color=None):
+    &quot;&quot;&quot;Draw a regular polygon with given number of sides&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    angle = 360 / sides
+    for _ in range(sides):
+        t.forward(size)
+        t.right(angle)
+    if fill_color:
+        t.end_fill()
+
+def draw_curve(t, length, curve_factor, segments=10, fill_color=None):
+    &quot;&quot;&quot;
+    Draw a curved line using small line segments
+
+    Parameters:
+    - t: turtle object
+    - length: total length of the curve
+    - curve_factor: positive for upward curve, negative for downward curve
+    - segments: number of segments (higher = smoother curve)
+    - fill_color: optional color to fill if creating a closed shape
+    &quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+
+    segment_length = length / segments
+    # Save the original heading
+    original_heading = t.heading()
+
+    for i in range(segments):
+        # Calculate the angle for this segment
+        angle = curve_factor * math.sin(math.pi * i / segments)
+        t.right(angle)
+        t.forward(segment_length)
+        t.left(angle)  # Reset the angle for the next segment
+
+    # Reset to original heading
+    t.setheading(original_heading)
+
+    if fill_color:
+        t.end_fill()
+
+def jump_to(t, x, y):
+    &quot;&quot;&quot;Move turtle without drawing&quot;&quot;&quot;
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+
+
+# Utility functions
+def draw_circle_at(t, center_x, center_y, radius, color):
+    &quot;&quot;&quot;Draw a filled circle centered on (center_x, center_y).&quot;&quot;&quot;
+    jump_to(t, center_x, center_y - radius)
+    draw_circle(t, radius, color)
+
+
+def draw_rectangle_at(t, x, y, width, height, color):
+    &quot;&quot;&quot;Draw a filled rectangle whose top-left corner is (x, y).&quot;&quot;&quot;
+    jump_to(t, x, y)
+    draw_rectangle(t, width, height, color)
+
+
+# Sky
+def draw_sky(t, color=SKY_COLOR):
+    &quot;&quot;&quot;Set the background color of the window.&quot;&quot;&quot;
+    screen = t.getscreen()
+    screen.bgcolor(color)
+
+
+def draw_moon(t, center_x, center_y, radius, color=&quot;gold&quot;):
+    &quot;&quot;&quot;Draw a full moon centered on (center_x, center_y).&quot;&quot;&quot;
+    draw_circle_at(t, center_x, center_y, radius, color)
+
+
+def draw_stars(t, start_x, y, count, spacing, size=3):
+    &quot;&quot;&quot;Draw a row of small white stars.&quot;&quot;&quot;
+    for i in range(count):
+        star_y = y + (i % 2) * 25
+        draw_circle_at(t, start_x + i * spacing, star_y, size, &quot;white&quot;)
+
+
+def draw_cloud(t, x, y, size, color=&quot;lightgray&quot;):
+    &quot;&quot;&quot;Draw a cloud made of four overlapping circles.&quot;&quot;&quot;
+    draw_circle_at(t, x, y, size, color)
+    draw_circle_at(t, x + size, y + size * 0.6, size * 1.3, color)
+    draw_circle_at(t, x + size * 2.2, y + size * 0.4, size * 1.1, color)
+    draw_circle_at(t, x + size * 3.2, y, size, color)
+
+
+# Buildings and windows
+def draw_building(t, x, top_y, width, color):
+    &quot;&quot;&quot;Draw a building from its top-left corner down to the ground.&quot;&quot;&quot;
+    height = top_y - GROUND_Y
+    draw_rectangle_at(t, x, top_y, width, height, color)
+
+
+def draw_window(t, x, y, color=WINDOW_COLOR):
+    &quot;&quot;&quot;Draw one square window with its top-left corner at (x, y).&quot;&quot;&quot;
+    jump_to(t, x, y)
+    draw_square(t, WINDOW_SIZE, color)
+
+
+def draw_windows(t, x, y, rows, cols, row_gap, col_gap, color=WINDOW_COLOR):
+    &quot;&quot;&quot;Draw a grid of windows starting at the top-left window.&quot;&quot;&quot;
+    for row in range(rows):
+        for col in range(cols):
+            draw_window(t, x + col * col_gap, y - row * row_gap, color)
+
+
+def draw_street_lamp(t, x):
+    &quot;&quot;&quot;Draw a street lamp standing on the ground at x.&quot;&quot;&quot;
+    draw_rectangle_at(t, x, GROUND_Y + 80, 6, 80, &quot;gray&quot;)
+    draw_circle_at(t, x + 3, GROUND_Y + 88, 10, &quot;lightyellow&quot;)
+
+
+def draw_tree(t, x, size=25):
+    &quot;&quot;&quot;Draw a tree with a brown trunk and green leaves.&quot;&quot;&quot;
+    trunk_height = size * 2
+    draw_rectangle_at(t, x - 6, GROUND_Y + trunk_height, 12, trunk_height, &quot;saddlebrown&quot;)
+    leaves_y = GROUND_Y + trunk_height + size * 0.6
+    draw_circle_at(t, x - size * 0.7, leaves_y, size * 0.8, &quot;forestgreen&quot;)
+    draw_circle_at(t, x + size * 0.7, leaves_y, size * 0.8, &quot;forestgreen&quot;)
+    draw_circle_at(t, x, leaves_y + size * 0.5, size, &quot;forestgreen&quot;)
+
+
+def draw_extra_windows(t):
+    &quot;&quot;&quot;Add lit windows to the 3 buildings that had none in Project 2.&quot;&quot;&quot;
+    draw_windows(t, -330, 60, 3, 2, 55, 40)
+    draw_windows(t, -130, 0, 2, 3, 50, 35)
+    draw_windows(t, 150, 30, 3, 3, 55, 30)
+
+
+def draw_skyline(t):
+    &quot;&quot;&quot;Draw the 6 Project 2 buildings and their lit windows.&quot;&quot;&quot;
+    # 6 buildings with different heights
+    draw_building(t, -350, 80, 100, &quot;dimgray&quot;)
+    draw_building(t, -240, 150, 80, &quot;slategray&quot;)
+    draw_building(t, -150, 20, 120, &quot;darkslategray&quot;)
+    draw_building(t, 30, 120, 90, &quot;dimgray&quot;)
+    draw_building(t, 130, 50, 110, &quot;slategray&quot;)
+    draw_building(t, 250, 180, 100, &quot;darkslategray&quot;)
+
+    # windows: two columns of 4, 4, and 5
+    draw_windows(t, -225, 130, 4, 2, 60, 35)
+    draw_windows(t, 55, 100, 4, 2, 55, 35)
+    draw_windows(t, 270, 160, 5, 2, 60, 45)
+
+
+# Road and cars
+def draw_road(t):
+    &quot;&quot;&quot;Draw the black road along the bottom of the screen.&quot;&quot;&quot;
+    draw_rectangle_at(t, -500, GROUND_Y, 1000, 250, &quot;black&quot;)
+
+
+def draw_road_dashes(t, start_x, y, count, spacing):
+    &quot;&quot;&quot;Draw a row of yellow dashes down the middle of the road.&quot;&quot;&quot;
+    for i in range(count):
+        draw_rectangle_at(t, start_x + i * spacing, y, 60, 8, &quot;yellow&quot;)
+
+
+def draw_wheel(t, center_x, bottom_y):
+    &quot;&quot;&quot;Draw a wheel: a dark tire with a white hub.&quot;&quot;&quot;
+    jump_to(t, center_x, bottom_y)
+    draw_circle(t, WHEEL_RADIUS, WHEEL_COLOR)
+    jump_to(t, center_x, bottom_y + (WHEEL_RADIUS - HUB_RADIUS))
+    draw_circle(t, HUB_RADIUS, HUB_COLOR)
+
+
+def draw_car(t, x, y, color, wheel_offset=50, wheel_gap=100, wheel_drop=60):
+    &quot;&quot;&quot;Draw a car with its top-left corner at (x, y).&quot;&quot;&quot;
+    draw_rectangle_at(t, x, y, CAR_WIDTH, CAR_HEIGHT, color)
+    draw_rectangle_at(t, x + 50, y + 30, CAR_TOP_WIDTH, CAR_TOP_HEIGHT, color)
+    draw_wheel(t, x + wheel_offset, y - wheel_drop)
+    draw_wheel(t, x + wheel_offset + wheel_gap, y - wheel_drop)
+
+
+def draw_street(t):
+    &quot;&quot;&quot;Draw the road, road dashes, and the red and blue cars.&quot;&quot;&quot;
+    draw_road(t)
+    draw_road_dashes(t, -460, -225, 8, 130)
+
+    # the red car&#x27;s wheels sit differently than the blue car&#x27;s
+    draw_car(t, -120, -195, &quot;red&quot;, wheel_offset=20, wheel_gap=150, wheel_drop=55)
+    draw_car(t, 200, -250, &quot;blue&quot;)
+
+
+# Scenes
+#YOU MUST add function calls in this draw_scence function defintion
+# to create your scence (No statements outside of function definiions)
+def draw_scene(t):
+    &quot;&quot;&quot;Draw the Project 2 scene: moon, 6 buildings, windows, road, 2 cars.&quot;&quot;&quot;
+    draw_sky(t)
+    draw_moon(t, 0, 10, 90)
+    draw_skyline(t)
+    draw_street(t)
+
+    # Hide the turtle arrow so only the scene shows
+    t.hideturtle()
+
+
+def draw_enhanced_scene(t):
+    &quot;&quot;&quot;Draw the enhanced scene with stars, a cloud, trees, lamps, and more.&quot;&quot;&quot;
+    draw_sky(t)
+
+    draw_stars(t, -430, 230, 12, 80)
+    draw_stars(t, -390, 200, 11, 85)
+
+    draw_cloud(t, -110, 90, 30)
+
+    draw_moon(t, 0, 10, 90)
+    draw_skyline(t)
+    draw_extra_windows(t)
+
+    draw_tree(t, -420)
+    draw_tree(t, 0, 20)
+    draw_tree(t, 405, 30)
+    draw_street_lamp(t, -290)
+    draw_street_lamp(t, -100)
+    draw_street_lamp(t, 180)
+    draw_street_lamp(t, 320)
+
+    draw_street(t)
+
+    # purple car
+    draw_car(t, -450, -250, &quot;purple&quot;)
+
+    t.hideturtle()
+
+
+# This is the main() function that starts off the execution
+def main():
+    t, screen = setup_turtle()
+    # change this to draw_scene(t) to show the Project 2 scene
+    draw_enhanced_scene(t)
+    screen.mainloop()
+
+# if this script is executed, call the main() function
+# meaning when is file is run directly
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="index.html" title="Back to my About Me page">&larr; Back to About Me</a></p>
+        <p>&copy; 2026 Lavinia Dennis</p>
+    </footer>
+</body>
+</html>

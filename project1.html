@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Scene with Turtle | Lavinia Dennis</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #5a4a52;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #fdeef3, #fffbe6);
+        }
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #f9c6d6, #fff1a8);
+            padding: 25px 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+        h1 { color: #b24c74; font-size: 2rem; }
+        .subtitle { font-style: italic; color: #8a5a6e; }
+        section {
+            background-color: #fdeef3;
+            padding: 22px 28px;
+            margin-bottom: 20px;
+            border: 2px solid #f9c6d6;
+            border-radius: 16px;
+        }
+        h2 { color: #b24c74; margin-bottom: 12px; }
+        p { margin-bottom: 10px; }
+        .scene {
+            display: block;
+            max-width: 100%;
+            margin: 0 auto;
+            border-radius: 10px;
+            border: 3px solid #f9c6d6;
+        }
+        pre {
+            background-color: #2d2a2e;
+            color: #fdeef3;
+            padding: 18px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+        a { color: #b24c74; font-weight: bold; }
+        footer { text-align: center; font-size: 0.9rem; color: #8a5a6e; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>House Scene with Turtle</h1>
+        <p class="subtitle">CS 110 Project 1 &middot; Python Turtle Graphics</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>About This Project</h2>
+            <p>A nighttime scene drawn with Python's Turtle module: a yellow house with a red roof, chimney, windows, and door, two trees on the grass, a full moon, and a sky full of stars. The project uses variables for colors and sizes, and <code>for</code> loops with <code>if</code>/<code>elif</code> statements to draw repeated shapes like windows, leaf clusters, and stars.</p>
+        </section>
+
+        <section>
+            <h2>Output</h2>
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAIIBAMAAACC9smcAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAeUExURdnZ2Q8PQ4yMuBkZcP////8AAKUqKgCAAP//AAAAAAvymQMAAAABYktHRASPaNlRAAAAEGNhTnYAAASwAAADhAAAAAAAAAAAPQeKzwAAB69JREFUeNrt3UuS2zYQgGFdIT6Cr0BOlL24iNcqnCAlzQGmyjxAsoj3XmRum9LDM6IIEg0SIBrA34txlY0aG191gxgRDe92BOEXvxGWAMYeXy4wDTGKr8AAAwwwwAADDDDAAAMMMAQwwAADTAYwB2DG0Xa3AOYxukGUnDh+MO0QpuSs8YJ5dilZxgdm7FKwjAeMzaVcGQ8Yq0uxC7AcpuuqkhHDdF1dMlKYdhqmzGVGCjPjUmbKALMOZq6SyqwlIcysS5EpI4OZT5giU0YG43ApMWVEMK6EKTFlgFkD43QpsJYkMO6EKTBlJDACl/JSBhhdMPod08C0+tckAYxk7fVcfYEBpkYYkYvfIpPBUwwYNTCZ7H3cMLIlRrzItMDMZMyhAcb6/a4wupcZN0wXGOYic/8CzPN3vMAofy6lgLmgqH9ep4Hp1FdSKhj9n/kBowimu5YSi6/lOx70/7SUBObA49q+xFy/ApNnAAMMMMCkhWmBAQaYEDAxXp8As1UcgJko9xQwrf4lBhhgcoDJ4AxehL8fmGJhIv0bsodpE8LoPhnexTk9kX8vQaTTEwV0n8Q5PVFCW06U0xMldLhFOT1RQk9klNMTJXTRRjkkUELfdUoY1Z36UU5PlAET4fRECbeBRDk9ofL+mCVdYW0qmA1vHFLRtKPxjqrcYDa71Sw3mM3uwcsOZqubE1W81tR412aGMPFvZ1WzbVR2n6+e/jdtV2N3WvrftMGo6X9Td5m6lv43fbfMK+l/0wejpP9NI4yK/jeVMBqOOgKTDYyS/jeNMCr63xTC6Oh/U7jBa1T0v/HfCAEDDDDAAAMMMMBUAhN553nMFSbyW9IXAwwwPmGM+loCxg8m7idFL8aor6UkMMboTxkLTPz36nnCxD9wcKkk9bU0kTFRDxzkChP9wMHVJXUtHfxhoh840ADj3I9Yn0pxDxzcKilxLS2DiXvg4O6SNmWWwnTRKylXmHjv1X9VUtpacj5agPGBiXrg4MMlWS2JdrATMBEPHCSHaVfARDxw8FlJyWpJtLW3b/CaeAcOHlxSpoxza7/5WwIFMKKt/SYwv59v8dewkhbVUt/3/dvaIYKt/SYw53Awfe+ctmCIYGu/NczAxb+W+t45bcEQydY+L5i+d05bMES0g90YZlhJvrXU985pC4aohHly8UuZ/eOs+6VDGtnWPieYwaTt+SAY0si29tvCPFeSXy0FhDkoe1yvghmWibVQBEMa4dZ+W5iRi08tPU3alg+CIdLIB+Y5Gyz5IBiiE+Y0hpHX0mjS43wQDMkH5ggMMF4w0loarx+jFUQwBJgCYI7AnM0KGMukn1cQwRCdMNaEkdZShTCilNm7Z73PFsasgCk6YyZgTO0wJ2DsMFMuslqqEcbUDXMCxhvmWDWMKQ3mEB9GUkvqflYK0aDjqKS6YeZcJLVUJ4xZ5PI0bcEQhTCndTD2SQ+mLRgSFCbEIUU3zHGZy8O0BUNUwpg1MNOT/pi2YEhAmFAtXW6Y+VqamfSvjYpgSDiYNhzMaQ3MXDbc80EwJHTGhOh1cyfMbC3pgwnV6yaAMQsr6V4ogiFBF99AvW7uSpqDmc+Gaz4IhgR+KoXpdZPAHBcmzDUfBEMCw4TpdTNmBYwrG/peMiQ8TIBetxcJjMkOpgMmFozIZbKWnJPu3wRDwi++63vdZAkzmTJaYdb3upUJE6DXTegyUUvu9UMUgWGC9LqVCBMipJU0UUs9MKayjBG72GupWBh5wthTBpjaYDxcrLUETGUwPpVkrSVgKoPxcrHWks6flbZNGGvKALO4llJ8ULVtJS2rpSQfhgOjo5IW1VKS90obJ4w1ZYBZVktJXtFuXkn2jx4Gs/x+tk1aMEQRzB//esffjWuVOZ9fLVUiGFIgTDPIhvPZlg2CIQXCNINJP0z7zWtIgTD7zyq5xKulSgRDCoS5z/v8Ea/9xAHo+SEFwjQP9+nd7gFbOgQYYIABBhhggAFGCnPrRvh2+2XI8M/tN39ev/5ZGcx98u82mLsZMMAAAwwwwAADDDDAAANMfTDvjzGE+fb4R/9VBvNjBua9ZhhKCRhggAEGGGCAAQYYYIABZgzDu2tggAEGGGCAAQYYYIABBhhglsLMvJesGuYHMBMwPz+vru+AAQYYYIABBhhggAEGGGCAAQYYYIABBhhggAEGGGCAAQYYYIABBhhggAEGGGCAAQYYYIABBhhggAFmU5hebXz/nPXr8iGy/3FpDLMHJjuYQAEMMMAAAwwwwAADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMAAAwwwwAADDDDAAEMAAwwwwAADDDDAAAMMMAQwwAADDDDAAAMMMMAAQwADDDDAAAMMMMAAAwwwBDDAAAMMMMAAAwwwwAADDAzAAAMMMMAAAwwwwAADDAEMMMAAAwwwwAADDDDAEMAAAwwwwAADDDDAAAMMAQwwwAADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMAAQwDjA/OVGMdut/uCgh2GIHzif+7UskkIqqFSAAAAAElFTkSuQmCC" alt="Turtle drawing of a yellow house with a red roof, two trees, a moon, and stars at night" class="scene">
+        </section>
+
+        <section>
+            <h2>Python Code</h2>
+<pre><code>#first Project -&gt; Turtle draw house scene 
+#Lavinia Dennis 10/7/2026
+from turtle import *
+
+# Variables (olors)
+sky_color = &quot;midnightblue&quot;
+house_color = &quot;yellow&quot;
+roof_color = &quot;red&quot;
+grass_color = &quot;green&quot;
+tree_color = &quot;green&quot;
+brown_color = &quot;brown&quot;
+
+# Vairbales (sizes)
+leaf_radius = 20
+num_leaf_clusters = 3
+window_size = 25
+
+speed(3)
+pensize(2)
+bgcolor(sky_color)
+
+
+# House
+penup()
+goto(-100, -50)
+setheading(0)
+pendown()
+color(house_color)
+begin_fill()
+
+for i in range(4):
+    forward(100)
+    left(90)
+
+end_fill()
+
+
+# Roof
+penup()
+goto(-100, 50)
+setheading(0)
+pendown()
+color(roof_color)
+begin_fill()
+
+for i in range(3):
+    forward(100)
+    left(120)
+
+end_fill()
+
+
+# Windows for the house (two)
+for window_num in range(2):
+    if window_num == 0:
+        window_x = -90
+    else:
+        window_x = -35
+
+    window_y = 10
+
+    penup()
+    goto(window_x, window_y)
+    setheading(0)
+    pendown()
+    color(&quot;white&quot;)
+    begin_fill()
+
+    for i in range(4):
+        forward(window_size)
+        left(90)
+
+    end_fill()
+
+    # black outlines around the windows
+    color(&quot;black&quot;)
+
+    penup()
+    goto(window_x + window_size / 2, window_y)
+    pendown()
+    goto(window_x + window_size / 2, window_y + window_size)
+
+    penup()
+    goto(window_x, window_y + window_size / 2)
+    pendown()
+    goto(window_x + window_size, window_y + window_size / 2)
+
+
+# Door
+penup()
+goto(-62, -50)
+setheading(0)
+pendown()
+color(&quot;black&quot;, &quot;white&quot;)
+begin_fill()
+
+for i in range(2):
+    forward(25)
+    left(90)
+    forward(45)
+    left(90)
+
+end_fill()
+
+
+# Grass
+penup()
+goto(-250, -150)
+setheading(0)
+pendown()
+color(grass_color)
+begin_fill()
+
+for i in range(2):
+    forward(450)
+    left(90)
+    forward(100)
+    left(90)
+
+end_fill()
+
+
+# Chimney
+penup()
+goto(-85, 76)
+pendown()
+color(brown_color)
+begin_fill()
+
+goto(-70, 102)
+goto(-70, 115)
+goto(-85, 115)
+goto(-85, 76)
+
+end_fill()
+
+
+# First tree trunk
+penup()
+goto(60, -50)
+setheading(0)
+pendown()
+color(brown_color)
+begin_fill()
+
+for i in range(2):
+    forward(20)
+    left(90)
+    forward(100)
+    left(90)
+
+end_fill()
+
+
+# First tree leaves
+for leaf_num in range(num_leaf_clusters):
+    if leaf_num == 0:
+        leaf_x = 55
+        leaf_y = 45
+    elif leaf_num == 1:
+        leaf_x = 85
+        leaf_y = 45
+    else:
+        leaf_x = 70
+        leaf_y = 75
+
+    penup()
+    goto(leaf_x, leaf_y)
+    setheading(0)
+    pendown()
+    color(tree_color)
+    begin_fill()
+    circle(leaf_radius)
+    end_fill()
+
+
+# Second tree trunk
+penup()
+goto(130, -50)
+setheading(0)
+pendown()
+color(brown_color)
+begin_fill()
+
+for i in range(2):
+    forward(20)
+    left(90)
+    forward(100)
+    left(90)
+
+end_fill()
+
+
+# Second tree leaves
+for leaf_num in range(num_leaf_clusters):
+    if leaf_num == 0:
+        leaf_x = 125
+        leaf_y = 45
+    elif leaf_num == 1:
+        leaf_x = 155
+        leaf_y = 45
+    else:
+        leaf_x = 140
+        leaf_y = 75
+
+    penup()
+    goto(leaf_x, leaf_y)
+    setheading(0)
+    pendown()
+    color(tree_color)
+    begin_fill()
+    circle(leaf_radius)
+    end_fill()
+
+
+# Moon
+penup()
+goto(-180, 160)
+setheading(0)
+pendown()
+color(&quot;white&quot;)
+begin_fill()
+circle(40)
+end_fill()
+
+
+# Stars
+for star_num in range(6):
+    if star_num == 0:
+        star_x = -250
+        star_y = 130
+    elif star_num == 1:
+        star_x = -230
+        star_y = 80
+    elif star_num == 2:
+        star_x = -60
+        star_y = 210
+    elif star_num == 3:
+        star_x = 0
+        star_y = 160
+    elif star_num == 4:
+        star_x = 100
+        star_y = 180
+    else:
+        star_x = 200
+        star_y = 120
+
+    penup()
+    goto(star_x, star_y)
+    setheading(0)
+    pendown()
+    color(&quot;white&quot;)
+    begin_fill()
+
+    # draw five sided star
+    for i in range(5):
+        forward(20)
+        right(144)
+
+    end_fill()
+
+
+hideturtle()
+done()</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="index.html" title="Back to my About Me page">&larr; Back to About Me</a></p>
+        <p>&copy; 2026 Lavinia Dennis</p>
+    </footer>
+</body>
+</html>
